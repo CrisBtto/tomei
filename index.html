@@ -330,6 +330,30 @@ footer a {
         font-size: 25px;
     }
 }
+
+.platforms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin:28px auto 0;line-height:1.35}
+.platform {border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px 8px;min-width:0;background:white;color:#4624cb;text-decoration:none;overflow-wrap:anywhere}
+.platform b {display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px}
+.platform svg {width:24px;height:24px;flex:none}
+.platform small {font-size:14px;font-weight:500}
+.hero .platform.ios {background:#320c853d;border:1px solid #ffffffaa;color:white}
+a.platform:hover {transform:translateY(-2px);box-shadow:0 5px 18px #24144630}
+.platform:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+.download .platforms {max-width:640px}
+.download .platform {justify-content:flex-start;gap:12px;padding:24px 14px}
+.platform .meta {font-size:14px;color:#544b70;flex:1}
+.platform .action {border-radius:12px;padding:13px 5px;width:100%;font-size:15px;font-weight:bold}
+a.platform .action {background:#6134ed;color:white}
+div.platform .action {background:#f0ebff;color:#51408b}
+@media(max-width:540px){
+ .platforms {gap:8px}
+ .platform b {font-size:16px;gap:4px;flex-wrap:wrap}
+ .platform svg {width:19px;height:19px}
+ .platform small,.platform .meta,.platform .action {font-size:13px}
+ .download {padding:30px 10px}
+ .download .platform {padding:16px 6px}
+ .platform {border-radius:14px;padding:16px 4px}
+}
 </style>
 </head>
 
@@ -362,13 +386,11 @@ footer a {
         rotina de saúde.
     </p>
 
-    <a class="button" href="https://github.com/CrisBtto/tomei/releases/download/v0.20.0/TOMEI_020_PUBLICACAO.apk">
-        ↓ Baixar TOMEI para Android
-    </a>
-
-    <p class="hero-info">
-        Gratuito • Sem mensalidades • Android 8.0 ou superior
-    </p>
+    <div class="platforms">
+      <a class="platform" href="https://github.com/CrisBtto/tomei/releases/download/v0.20.0/TOMEI_020_PUBLICACAO.apk"><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 18a10 10 0 0 1 20 0Z"/><path d="M7 10 4 5m13 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/><g fill="white"><circle cx="8" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/></g></svg>Android</b><small>↓ Baixar APK</small></a>
+      <a class="platform ios" href="#ios-info"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4M10 19.5h4"/></svg>iPhone</b><small>Em desenvolvimento</small></a>
+    </div>
+    <p class="hero-info">Gratuito • Sem mensalidades</p>
 
 </section>
 
@@ -468,37 +490,19 @@ footer a {
             Sem mensalidades. Sem anúncios. Sem assinaturas.
         </p>
 
-        <span class="status">
-            Android · Disponível para download
-        </span>
-
-        <p>
-            <strong>TOMEI 0.20.0</strong>
-        </p>
-
-        <a class="button button-primary"
-           href="https://github.com/CrisBtto/tomei/releases/download/v0.20.0/TOMEI_020_PUBLICACAO.apk">
-            ↓ Baixar APK gratuito
-        </a>
-
-        <div class="download-info">
-            <p>Android 8.0 ou superior</p>
-            <p>Arquivo APK • 99,88 MB</p>
-            <p><a href="https://github.com/CrisBtto/tomei/releases/tag/v0.20.0">Ver versão no GitHub</a></p>
-            <p><span class="status status-ios" id="ios-status">iPhone (iOS) · Em desenvolvimento</span></p>
-            <a id="ios-download" class="button" style="display:none" href="">↓ Baixar para iPhone</a>
-            <script>
-              // Insira aqui o link público da App Store ou do TestFlight após a liberação.
-              const iosURL = "";
-              if (/^https:\/\/(?:apps\.apple\.com\/[^?#]*id[0-9]+|testflight\.apple\.com\/join\/[A-Za-z0-9]+)(?:[?#].*)?$/.test(iosURL)) {
-                const link = document.getElementById("ios-download");
-                link.href = iosURL;
-                link.style.display = "inline-block";
-                document.getElementById("ios-status").textContent = "iPhone (iOS) · Disponível para download";
-              }
-            </script>
+        <div class="platforms">
+          <a class="platform" href="https://github.com/CrisBtto/tomei/releases/download/v0.20.0/TOMEI_020_PUBLICACAO.apk">
+            <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 18a10 10 0 0 1 20 0Z"/><path d="M7 10 4 5m13 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/><g fill="white"><circle cx="8" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/></g></svg>Android</b>
+            <span class="meta">TOMEI 0.20.0<br>Android 8.0 ou superior<br>APK • 99,88 MB</span>
+            <span class="action">↓ Baixar APK gratuito</span>
+          </a>
+          <div class="platform ios" id="ios-info">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4M10 19.5h4"/></svg>iPhone</b>
+            <span class="meta">O download para iOS ficará disponível aqui após o lançamento.</span>
+            <span class="action">Em desenvolvimento</span>
+          </div>
         </div>
-
+        <div class="download-info"><a href="https://github.com/CrisBtto/tomei/releases/tag/v0.20.0">Ver versão Android no GitHub</a></div>
     </div>
 
     <div class="notice">
@@ -596,12 +600,6 @@ footer a {
             de segurança do TOMEI.
         </p>
 
-        <p>
-            A política de privacidade encontra-se
-            em versão preliminar, acompanhando a
-            fase de validação do aplicativo.
-        </p>
-
         <a class="button button-outline"
            href="privacidade.html">
             Ler política de privacidade
@@ -641,5 +639,22 @@ footer a {
 
 </footer>
 
+<script>
+  // Após o lançamento, preencha uma única vez para ativar as duas opções.
+  const iosURL = "";
+  if (/^https:\/\/(?:apps\.apple\.com\/[^?#]*id[0-9]+|testflight\.apple\.com\/join\/[A-Za-z0-9]+)(?:[?#].*)?$/.test(iosURL)) {
+    document.querySelectorAll('.platform.ios').forEach(item => {
+      const link = document.createElement('a');
+      link.className = item.className;
+      if (item.id) link.id = item.id;
+      link.href = iosURL;
+      link.append(...item.childNodes);
+      const meta = link.querySelector('.meta');
+      if (meta) meta.textContent = 'TOMEI para iOS';
+      link.querySelector('small, .action').textContent = iosURL.includes('testflight.apple.com') ? 'Testar no TestFlight' : 'Baixar na App Store';
+      item.replaceWith(link);
+    });
+  }
+</script>
 </body>
 </html>
